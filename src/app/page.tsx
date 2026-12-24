@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Effects from '@/components/Effects'
 import Gallery from '@/components/Gallery'
 import Menu from '@/components/Menu'
 
@@ -51,7 +52,7 @@ const more = [
 ]
 
 const jobs = [
-  { period: 'Present', role: 'WordPress Developer & UI/UX Designer', company: 'Ladybird Web Solution', points: [] as string[] },
+  { period: '2026 – Present', role: 'WordPress Developer & UI/UX Designer', company: 'Ladybird Web Solution', points: [] as string[] },
   {
     period: 'Feb 2026 – May 2026', role: 'WordPress Developer Intern', company: 'Faveo IT Solutions',
     points: ['Developed and customised WordPress themes and plugins for client projects', 'Turned Figma designs into responsive WordPress layouts', 'Improved interfaces using Adobe XD and Figma wireframes'],
@@ -81,6 +82,7 @@ const external = { target: '_blank', rel: 'noreferrer' }
 export default function Home() {
   return (
     <>
+      <Effects />
       <header className="top">
         <div className="wrap bar">
           <a href="#home" className="brand">Bharanidharan M</a>
@@ -90,22 +92,33 @@ export default function Home() {
 
       <main id="home">
         <section className="hero wrap">
-          <div>
+          <div className="intro">
             <p className="status">Currently at Ladybird Web Solution</p>
-            <h1>UI/UX Designer &amp; WordPress Developer</h1>
+            <h1><span className="gradient">UI/UX Designer</span> &amp; WordPress Developer</h1>
             <p className="lead">I&apos;m Bharanidharan M. I design clear, user-friendly interfaces and build them into fast, responsive websites.</p>
             <div className="actions">
               <a className="btn primary" href="#work">View case studies</a>
               <a className="btn" href="/assets/Bharanidharan_Resume.pdf" download="Bharanidharan_M_Resume.pdf">Download CV</a>
             </div>
           </div>
-          <Image className="portrait" src="/assets/profile.jpg" alt="Bharanidharan M" width={360} height={420} sizes="(max-width: 900px) 220px, 360px" priority />
+          <div className="photo">
+            <Image className="portrait" src="/assets/profile.jpg" alt="Bharanidharan M" width={360} height={420} sizes="(max-width: 900px) 220px, 360px" priority />
+            <span className="chip one" aria-hidden="true">Figma</span>
+            <span className="chip two" aria-hidden="true">WordPress</span>
+            <span className="chip three" aria-hidden="true">Prototyping</span>
+          </div>
         </section>
 
+        <div className="marquee" aria-hidden="true">
+          <div>
+            {[0, 1].map(n => <span key={n}>User Research ✦ Wireframing ✦ UI Design ✦ Prototyping ✦ Design Systems ✦ WordPress ✦ Responsive Web ✦ SEO ✦ </span>)}
+          </div>
+        </div>
+
         <section id="work" className="wrap">
-          <h2>Selected work</h2>
+          <h2 data-reveal>Selected work</h2>
           {cases.map(c => (
-            <article className="case" key={c.name}>
+            <article className="case" data-reveal key={c.name}>
               <div>
                 <p className="kicker">{c.kind}</p>
                 <h3>{c.name}</h3>
@@ -123,7 +136,7 @@ export default function Home() {
           ))}
           <div className="grid three">
             {more.map(([name, text, link]) => (
-              <article className="card" key={name}>
+              <article className="card" data-reveal key={name}>
                 <h3>{name}</h3>
                 <p>{text}</p>
                 {link && <a className="text-link" href={link} {...external}>Visit site ↗</a>}
@@ -133,9 +146,9 @@ export default function Home() {
         </section>
 
         <section id="experience" className="wrap">
-          <h2>Experience</h2>
+          <h2 data-reveal>Experience</h2>
           {jobs.map(j => (
-            <div className="row" key={j.company}>
+            <div className="row" data-reveal key={j.company}>
               <p className="muted">{j.period}</p>
               <div>
                 <h3>{j.role}</h3>
@@ -144,22 +157,22 @@ export default function Home() {
               </div>
             </div>
           ))}
-          <h2 className="sub-heading">Education</h2>
-          <div className="row">
+          <h2 data-reveal className="sub-heading">Education</h2>
+          <div className="row" data-reveal>
             <p className="muted">2024 – 2026</p>
             <div><h3>Master of Computer Applications (MCA)</h3><p className="company">Alagappa University, Karaikudi</p></div>
           </div>
-          <div className="row">
+          <div className="row" data-reveal>
             <p className="muted">2021 – 2024</p>
             <div><h3>B.Sc. Computer Science</h3><p className="company">Government Arts College, Dharmapuri</p></div>
           </div>
         </section>
 
         <section id="skills" className="wrap">
-          <h2>Skills</h2>
+          <h2 data-reveal>Skills</h2>
           <div className="grid four">
             {skills.map(([name, items]) => (
-              <div className="card" key={name}>
+              <div className="card" data-reveal key={name}>
                 <h3>{name}</h3>
                 <ul className="tags">{items.map(i => <li key={i}>{i}</li>)}</ul>
               </div>
@@ -168,15 +181,15 @@ export default function Home() {
         </section>
 
         <section id="about" className="wrap">
-          <h2>How I work</h2>
+          <h2 data-reveal>How I work</h2>
           <ol className="grid four steps">
-            {process.map(([name, text]) => <li className="card" key={name}><h3>{name}</h3><p>{text}</p></li>)}
+            {process.map(([name, text]) => <li className="card" data-reveal key={name}><h3>{name}</h3><p>{text}</p></li>)}
           </ol>
         </section>
 
         <section id="contact" className="contact">
           <div className="wrap">
-            <h2>Let&apos;s work together</h2>
+            <h2 data-reveal>Let&apos;s work together</h2>
             <p>Based in Dharmapuri, Tamil Nadu. Open to opportunities across India and remote.</p>
             <div className="actions">
               <a className="btn primary" href="mailto:bharanid134@gmail.com">bharanid134@gmail.com</a>
