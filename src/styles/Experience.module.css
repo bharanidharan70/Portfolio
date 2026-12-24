@@ -15,7 +15,7 @@
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 .leftCol {}
-.eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #636360; margin-bottom: 0.4rem; }
+.eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8b8b86; margin-bottom: 0.4rem; }
 .heading { font-family: var(--font-syne),sans-serif; font-size: 1.4rem; font-weight: 700; color: #eeeae4; margin-bottom: 1.5rem; }
 
 /* Timeline */
@@ -27,7 +27,7 @@
 .timelineContent { flex: 1; }
 .expRole { font-family: var(--font-syne),sans-serif; font-size: 14px; font-weight: 700; color: #eeeae4; margin-bottom: 0.2rem; }
 .expCompany { font-size: 12px; font-weight: 600; margin-bottom: 0.15rem; }
-.expPeriod { font-size: 11px; color: #636360; margin-bottom: 0.65rem; letter-spacing: 0.04em; }
+.expPeriod { font-size: 11px; color: #8b8b86; margin-bottom: 0.65rem; letter-spacing: 0.04em; }
 .expPoints { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
 .expPoints li { font-size: 12px; color: #888884; padding-left: 1rem; position: relative; line-height: 1.55; }
 .expPoints li::before { content: '▸'; position: absolute; left: 0; color: #3a3a3a; font-size: 10px; top: 2px; }

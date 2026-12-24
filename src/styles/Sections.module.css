@@ -6,9 +6,9 @@
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* Typography */
-.eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #636360; margin-bottom: 0.5rem; }
+.eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8b8b86; margin-bottom: 0.5rem; }
 .heading { font-family: var(--font-syne), sans-serif; font-size: 1.6rem; font-weight: 700; color: #eeeae4; margin-bottom: 0.35rem; }
-.sub { font-size: 13px; color: #636360; margin-bottom: 2rem; }
+.sub { font-size: 13px; color: #8b8b86; margin-bottom: 2rem; }
 
 /* About Bio */
 .aboutBio { font-size: 15px; color: #888884; line-height: 1.95; max-width: 720px; margin-bottom: 2.5rem; }
@@ -29,7 +29,7 @@
 
 /* Experience */
 .expGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 0.5rem; }
-.expColTitle { font-family: var(--font-syne), sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #636360; margin-bottom: 1.5rem; }
+.expColTitle { font-family: var(--font-syne), sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8b8b86; margin-bottom: 1.5rem; }
 .timeline { display: flex; flex-direction: column; }
 .timelineItem { display: flex; gap: 1rem; padding-bottom: 2rem; position: relative; }
 .timelineItem::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: 0; width: 1px; background: rgba(255,255,255,0.06); }
@@ -38,9 +38,9 @@
 .timelineContent { flex: 1; }
 .expRole { font-family: var(--font-syne), sans-serif; font-size: 14px; font-weight: 700; color: #eeeae4; margin-bottom: 0.2rem; }
 .expCompany { font-size: 12px; font-weight: 500; margin-bottom: 0.2rem; }
-.expPeriod { font-size: 11px; color: #636360; margin-bottom: 0.6rem; letter-spacing: 0.04em; }
+.expPeriod { font-size: 11px; color: #8b8b86; margin-bottom: 0.6rem; letter-spacing: 0.04em; }
 .expPoints { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
-.expPoints li { font-size: 12px; color: #636360; padding-left: 0.9rem; position: relative; line-height: 1.55; }
+.expPoints li { font-size: 12px; color: #8b8b86; padding-left: 0.9rem; position: relative; line-height: 1.55; }
 .expPoints li::before { content: '–'; position: absolute; left: 0; color: #3a3a3a; }
 
 /* Projects */
@@ -49,15 +49,15 @@
 .projRow:last-child { border-bottom: none; }
 .projRow:hover { background: #1a1a1d; }
 .projRow:hover .projArrow { transform: translate(4px,-4px); color: #b8b0f0; }
-.projIdx { font-family: var(--font-syne), sans-serif; font-size: 11px; color: #636360; min-width: 26px; font-weight: 600; }
+.projIdx { font-family: var(--font-syne), sans-serif; font-size: 11px; color: #8b8b86; min-width: 26px; font-weight: 600; }
 .projContent { flex: 1; }
 .projTitle { font-family: var(--font-syne), sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 0.28rem; color: #eeeae4; }
-.projDesc { font-size: 12px; color: #636360; line-height: 1.55; }
+.projDesc { font-size: 12px; color: #8b8b86; line-height: 1.55; }
 .projChips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.65rem; }
-.projChip { background: rgba(255,255,255,0.04); border-radius: 4px; padding: 2px 8px; font-size: 10px; color: #636360; }
+.projChip { background: rgba(255,255,255,0.04); border-radius: 4px; padding: 2px 8px; font-size: 10px; color: #8b8b86; }
 .projMeta { text-align: right; flex-shrink: 0; }
-.projType { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #636360; }
-.projArrow { font-size: 18px; color: #636360; transition: transform 0.2s, color 0.2s; display: block; margin-top: 4px; text-decoration: none; }
+.projType { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8b8b86; }
+.projArrow { font-size: 18px; color: #8b8b86; transition: transform 0.2s, color 0.2s; display: block; margin-top: 4px; text-decoration: none; }
 
 /* Process */
 .procGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
@@ -66,23 +66,23 @@
 .procStep { font-family: var(--font-syne), sans-serif; font-size: 10px; color: #b8b0f0; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
 .procEmoji { font-size: 1.5rem; margin-bottom: 0.55rem; line-height: 1; display: block; }
 .procTitle { font-family: var(--font-syne), sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 0.35rem; color: #eeeae4; }
-.procDesc { font-size: 12px; color: #636360; line-height: 1.65; }
+.procDesc { font-size: 12px; color: #8b8b86; line-height: 1.65; }
 
 /* Contact */
 .contactBox { background: #141416; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 3.5rem 2.5rem; text-align: center; position: relative; overflow: hidden; margin-bottom: 3rem; }
 .contactGlow { position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 400px; height: 240px; background: radial-gradient(ellipse, rgba(184,176,240,0.06) 0%, transparent 70%); pointer-events: none; }
 .contactH2 { font-family: var(--font-syne), sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 0.75rem; color: #eeeae4; }
-.contactP { font-size: 13px; color: #636360; line-height: 1.9; margin-bottom: 1.75rem; }
+.contactP { font-size: 13px; color: #8b8b86; line-height: 1.9; margin-bottom: 1.75rem; }
 .contactLinks { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
 .cBtn { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 100px; padding: 9px 18px; font-size: 12px; color: #888884; text-decoration: none; transition: background 0.2s, border-color 0.2s, color 0.2s; }
 .cBtn:hover { background: rgba(184,176,240,0.1); border-color: rgba(184,176,240,0.3); color: #b8b0f0; }
 
 /* Footer */
 .footerInfo { text-align: center; margin-bottom: 2rem; }
-.footerLocation { font-size: 12px; color: #636360; }
+.footerLocation { font-size: 12px; color: #8b8b86; }
 .footer { text-align: center; padding-top: 2rem; border-top: 0.5px solid rgba(255,255,255,0.06); }
 .footerName { font-family: var(--font-syne), sans-serif; font-size: clamp(2rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.02em; color: rgba(255,255,255,0.04); line-height: 1; margin-bottom: 1.25rem; user-select: none; }
-.footerCopy { font-size: 11px; color: #636360; letter-spacing: 0.1em; text-transform: uppercase; }
+.footerCopy { font-size: 11px; color: #8b8b86; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* ── MOBILE RESPONSIVE ── */
 @media (max-width: 900px) {
@@ -176,7 +176,7 @@
 .projEmoji { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
 .projCardMeta { text-align: right; }
 .projCardTitle { font-family: var(--font-syne),sans-serif; font-size: 18px; font-weight: 700; color: #eeeae4; margin-bottom: 0.2rem; }
-.projCardSub { font-size: 11px; color: #636360; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.projCardSub { font-size: 11px; color: #8b8b86; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
 .projCardDesc { font-size: 13px; color: #888884; line-height: 1.65; margin-bottom: 1rem; }
 .projScreens { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .projScreen { background: rgba(240,168,64,0.08); border: 0.5px solid rgba(240,168,64,0.2); border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #f0a840; }
@@ -195,7 +195,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   font-size: 1.5rem; gap: 6px; border: 0.5px solid rgba(240,168,64,0.15);
 }
-.caseScreen span { font-size: 10px; color: #636360; letter-spacing: 0.06em; }
+.caseScreen span { font-size: 10px; color: #8b8b86; letter-spacing: 0.06em; }
 .caseProtoBtn {
   display: inline-flex; align-items: center; gap: 8px;
   background: #f0a840; color: #09090a;
@@ -213,7 +213,7 @@
 .caseStepIcon { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .caseStepTitle { font-family: var(--font-syne),sans-serif; font-size: 13px; font-weight: 700; color: #eeeae4; margin-bottom: 0.6rem; }
 .caseStepPoints { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
-.caseStepPoints li { font-size: 11.5px; color: #636360; padding-left: 0.8rem; position: relative; line-height: 1.5; }
+.caseStepPoints li { font-size: 11.5px; color: #8b8b86; padding-left: 0.8rem; position: relative; line-height: 1.5; }
 .caseStepPoints li::before { content: '–'; position: absolute; left: 0; color: #3a3a3a; }
 
 .caseTools { background: #141416; border: 0.5px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.3rem 1.5rem; }

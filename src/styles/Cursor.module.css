@@ -24,3 +24,7 @@
   width: 56px; height: 56px;
   border-color: rgba(184,176,240,0.65);
 }
+
+@media not all and (hover: hover) and (pointer: fine) {
+  .dot, .ring { display: none; }
+}

@@ -28,7 +28,7 @@ export default function AboutSection() {
           Passionate WordPress Developer and UI/UX Designer with hands-on experience in building responsive, SEO-friendly websites and designing intuitive, user-centered interfaces. Skilled in front-end development, WordPress theme customization, and creating seamless user experiences that drive engagement and results.
         </p>
 
-        <div className={`${styles.skillsWrap} ${styles.reveal}`}>
+        <div id="skills" className={`${styles.skillsWrap} ${styles.reveal}`}>
           {skills.map((s, i) => (
             <div key={s.cat} className={styles.skillGroup} style={{ animationDelay: `${i * 0.07}s` }}>
               <div className={styles.skillCat} style={{ color: s.color }}>{s.cat}</div>
