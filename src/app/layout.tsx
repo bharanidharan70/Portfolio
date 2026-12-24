@@ -8,6 +8,13 @@ const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm', weight: ['30
 export const metadata: Metadata = {
   title: 'Bharanidharan M | WordPress Developer & UI/UX Designer',
   description: 'Passionate WordPress Developer and UI/UX Designer from Tamil Nadu — building responsive websites and designing intuitive user experiences.',
+  metadataBase: new URL('https://portfolio-three-peach-msrucjo3ic.vercel.app'),
+  openGraph: {
+    title: 'Bharanidharan M | WordPress Developer & UI/UX Designer',
+    description: 'WordPress developer and UI/UX designer from Tamil Nadu.',
+    images: ['/assets/profile.jpg'],
+    type: 'website',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
