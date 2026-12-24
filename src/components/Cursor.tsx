@@ -18,6 +18,7 @@ export default function Cursor() {
       }
     }
 
+    let frame = 0
     const animate = () => {
       rx += (mx - rx) * 0.12
       ry += (my - ry) * 0.12
@@ -25,25 +26,25 @@ export default function Cursor() {
         ringRef.current.style.left = rx + 'px'
         ringRef.current.style.top = ry + 'px'
       }
-      requestAnimationFrame(animate)
+      frame = requestAnimationFrame(animate)
+    }
+
+    // one delegated listener, so links rendered later also react
+    const onOver = (e: MouseEvent) => {
+      const hovering = !!(e.target as Element).closest('a, button, [data-hover]')
+      dotRef.current?.classList.toggle(styles.big, hovering)
+      ringRef.current?.classList.toggle(styles.bigRing, hovering)
     }
 
     document.addEventListener('mousemove', onMove)
+    document.addEventListener('mouseover', onOver)
     animate()
 
-    const hoverEls = document.querySelectorAll('a, button, [data-hover]')
-    hoverEls.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        dotRef.current?.classList.add(styles.big)
-        ringRef.current?.classList.add(styles.bigRing)
-      })
-      el.addEventListener('mouseleave', () => {
-        dotRef.current?.classList.remove(styles.big)
-        ringRef.current?.classList.remove(styles.bigRing)
-      })
-    })
-
-    return () => document.removeEventListener('mousemove', onMove)
+    return () => {
+      document.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseover', onOver)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
   return (

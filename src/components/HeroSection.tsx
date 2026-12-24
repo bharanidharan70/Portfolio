@@ -43,8 +43,14 @@ export default function HeroSection() {
       window.addEventListener('resize', onResize)
       const pos = geo.attributes.position as THREE.BufferAttribute
       const orig = new Float32Array(positions)
+      let onScreen = true
+      const visibility = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting })
+      visibility.observe(canvas)
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const tick = () => {
-        animId = requestAnimationFrame(tick); t += 0.004
+        if (!still) animId = requestAnimationFrame(tick)
+        if (!onScreen) return
+        t += 0.004
         for (let i=0;i<count;i++) {
           pos.array[i*3+1] = orig[i*3+1]+Math.sin(t+phases[i])*0.16
           pos.array[i*3]   = orig[i*3]+Math.cos(t*0.7+phases[i])*0.07
@@ -76,15 +82,15 @@ export default function HeroSection() {
 
   useEffect(() => { const t = setTimeout(()=>setShowBadge(false),4500); return ()=>clearTimeout(t) }, [])
 
-  const toggleMute = () => { if (videoRef.current) videoRef.current.muted = !muted; if (bgVideoRef.current) bgVideoRef.current.muted = !muted; setMuted(m=>!m) }
+  const toggleMute = () => { if (videoRef.current) videoRef.current.muted = !muted; setMuted(m=>!m) }
   const togglePlay = () => { if (videoRef.current) playing ? videoRef.current.pause() : videoRef.current.play(); if (bgVideoRef.current) playing ? bgVideoRef.current.pause() : bgVideoRef.current.play(); setPlaying(p=>!p) }
 
   return (
     <section className={styles.hero} id="home">
       <canvas ref={canvasRef} className={styles.canvas} />
-      <video ref={bgVideoRef} className={styles.bgVideo} src="/assets/hero.mp4" autoPlay muted loop playsInline />
+      <video ref={bgVideoRef} className={styles.bgVideo} src="/assets/hero.mp4" aria-hidden="true" autoPlay muted loop playsInline />
       <div className={styles.bgOverlay} />
-      <video ref={videoRef} className={styles.fgVideo} src="/assets/hero.mp4" autoPlay muted loop playsInline />
+      <video ref={videoRef} className={styles.fgVideo} src="/assets/hero.mp4" aria-hidden="true" autoPlay muted loop playsInline />
       <div className={styles.gradLeft} />
       <div className={styles.gradBottom} />
 
@@ -100,8 +106,8 @@ export default function HeroSection() {
             Passionate WordPress Developer & UI/UX Designer crafting responsive, SEO-friendly websites and intuitive interfaces.
           </p>
           <div className={styles.actions}>
-            <a href="#work"><button className={styles.btnPrimary}>View my work ↓</button></a>
-            <a href="#contact"><button className={styles.btnSecondary}>Get in touch</button></a>
+            <a href="#work" className={styles.btnPrimary}>View my work ↓</a>
+            <a href="#contact" className={styles.btnSecondary}>Get in touch</a>
             <a href="/assets/Bharanidharan_Resume.pdf" download="Bharanidharan_M_Resume.pdf" className={styles.btnResume}>↓ Download CV</a>
           </div>
           <div className={styles.stats}>
@@ -136,10 +142,10 @@ export default function HeroSection() {
       </div>
 
       <div className={styles.controls}>
-        <button className={styles.ctrlBtn} onClick={togglePlay}>{ playing ? '⏸' : '▶' }</button>
-        <button className={styles.ctrlBtn} onClick={toggleMute}>{ muted ? '🔇' : '🔊' }</button>
+        <button className={styles.ctrlBtn} onClick={togglePlay} aria-label={playing ? 'Pause video' : 'Play video'}>{ playing ? '⏸' : '▶' }</button>
+        <button className={styles.ctrlBtn} onClick={toggleMute} aria-label={muted ? 'Unmute video' : 'Mute video'}>{ muted ? '🔇' : '🔊' }</button>
       </div>
-      {showBadge && <div className={styles.soundBadge}>🔇 Tap for sound</div>}
+      {showBadge && <button className={styles.soundBadge} onClick={() => { toggleMute(); setShowBadge(false) }}>🔇 Tap for sound</button>}
       <div className={styles.scrollIndicator} onClick={()=>document.getElementById('about')?.scrollIntoView({behavior:'smooth'})}>
         <div className={styles.scrollLine} />
         <span>scroll</span>

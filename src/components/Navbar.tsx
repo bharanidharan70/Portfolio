@@ -29,7 +29,7 @@ export default function Navbar() {
         ))}
         <div className={styles.badge}><div className={styles.pulse} />Open to Work</div>
       </div>
-      <button className={styles.burger} onClick={() => setMenuOpen(m => !m)} aria-label="menu">
+      <button className={styles.burger} onClick={() => setMenuOpen(m => !m)} aria-label="menu" aria-expanded={menuOpen}>
         <span /><span /><span />
       </button>
     </nav>

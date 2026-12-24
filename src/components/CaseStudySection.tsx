@@ -181,7 +181,6 @@ export default function CaseStudySection() {
                         src={s.src}
                         alt={s.label}
                         fill
-                        quality={100}
                         sizes="320px"
                         style={{
                           objectFit: 'cover',
@@ -228,7 +227,6 @@ export default function CaseStudySection() {
                       src={s.src}
                       alt={s.label}
                       fill
-                      quality={100}
                       sizes="300px"
                       style={{
                         objectFit: 'contain',
@@ -297,7 +295,7 @@ export default function CaseStudySection() {
                 <div
                   style={{
                     fontSize: '11px',
-                    color: '#636360',
+                    color: '#8b8b86',
                     lineHeight: 1.55
                   }}
                 >
@@ -403,7 +401,7 @@ export default function CaseStudySection() {
                 <div style={{ color: p.color, fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', marginBottom: '4px' }}>{p.num}</div>
                 <div style={{ fontSize: '1.2rem', marginBottom: '4px' }}>{p.icon}</div>
                 <div style={{ fontFamily: 'var(--font-syne)', fontSize: '11px', fontWeight: 700, color: p.color, marginBottom: '4px' }}>{p.title}</div>
-                <div style={{ fontSize: '11px', color: '#636360', lineHeight: 1.55 }}>{p.desc}</div>
+                <div style={{ fontSize: '11px', color: '#8b8b86', lineHeight: 1.55 }}>{p.desc}</div>
               </div>
             ))}
           </div>
@@ -470,7 +468,7 @@ export default function CaseStudySection() {
                 <div style={{ color: p.color, fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', marginBottom: '4px' }}>{p.num}</div>
                 <div style={{ fontSize: '1.2rem', marginBottom: '4px' }}>{p.icon}</div>
                 <div style={{ fontFamily: 'var(--font-syne)', fontSize: '11px', fontWeight: 700, color: p.color, marginBottom: '4px' }}>{p.title}</div>
-                <div style={{ fontSize: '11px', color: '#636360', lineHeight: 1.55 }}>{p.desc}</div>
+                <div style={{ fontSize: '11px', color: '#8b8b86', lineHeight: 1.55 }}>{p.desc}</div>
               </div>
             ))}
           </div>
