@@ -94,7 +94,11 @@ export default function Home() {
         <section className="hero wrap">
           <div className="intro">
             <p className="status">Currently at Ladybird Web Solution</p>
-            <h1><span className="gradient">UI/UX Designer</span> &amp; WordPress Developer</h1>
+            <h1 aria-label="UI/UX Designer & WordPress Developer">
+              {['UI/UX', 'Designer', '&', 'WordPress', 'Developer'].map((word, i) => (
+                <span key={word} className="word" aria-hidden="true"><span className={i < 2 ? 'gradient' : undefined} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>{word}</span>{' '}</span>
+              ))}
+            </h1>
             <p className="lead">I&apos;m Bharanidharan M. I design clear, user-friendly interfaces and build them into fast, responsive websites.</p>
             <div className="actions">
               <a className="btn primary" href="#work">View case studies</a>
