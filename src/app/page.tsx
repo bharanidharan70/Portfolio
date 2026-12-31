@@ -186,15 +186,10 @@ export default function Home() {
         </section>
 
         <section id="about" className="wrap">
-          <div className="with-video">
-          <div>
           <h2 data-reveal>How I work</h2>
           <ol className="grid four steps">
             {process.map(([name, text]) => <li className="card" data-reveal key={name}><h3>{name}</h3><p>{text}</p></li>)}
           </ol>
-          </div>
-          <video className="side-video" src="/assets/gemini_generated_video_b7aa3dc3.mp4" muted loop playsInline preload="none" aria-hidden="true" />
-          </div>
         </section>
 
         <section id="contact" className="contact">
