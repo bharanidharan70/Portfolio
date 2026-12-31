@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Effects from '@/components/Effects'
 import Gallery from '@/components/Gallery'
 import Menu from '@/components/Menu'
@@ -93,6 +94,7 @@ export default function Home() {
         <section className="hero wrap">
           <video className="hero-video" src="/assets/gemini_generated_video_20e7c3a4.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="intro">
+            <Image className="avatar" src="/assets/profile.jpg" alt="Bharanidharan M" width={104} height={104} priority />
             <p className="status">Currently at Ladybird Web Solution</p>
             <h1 aria-label="UI/UX Designer & WordPress Developer">
               {['UI/UX', 'Designer', '&', 'WordPress', 'Developer'].map((word, i) => (
