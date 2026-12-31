@@ -92,7 +92,9 @@ export default function Home() {
 
       <main id="home">
         <section className="hero wrap">
+          <video className="hero-video" src="/assets/gemini_generated_video_20e7c3a4.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="intro">
+            <Image className="avatar" src="/assets/profile.jpg" alt="Bharanidharan M" width={104} height={104} priority />
             <p className="status">Currently at Ladybird Web Solution</p>
             <h1 aria-label="UI/UX Designer & WordPress Developer">
               {['UI/UX', 'Designer', '&', 'WordPress', 'Developer'].map((word, i) => (
@@ -104,12 +106,6 @@ export default function Home() {
               <a className="btn primary" href="#work">View case studies</a>
               <a className="btn" href="/assets/Bharanidharan_Resume.pdf" download="Bharanidharan_M_Resume.pdf">Download CV</a>
             </div>
-          </div>
-          <div className="photo">
-            <Image className="portrait" src="/assets/profile.jpg" alt="Bharanidharan M" width={360} height={420} sizes="(max-width: 900px) 220px, 360px" priority />
-            <span className="chip one" aria-hidden="true">Figma</span>
-            <span className="chip two" aria-hidden="true">WordPress</span>
-            <span className="chip three" aria-hidden="true">Prototyping</span>
           </div>
         </section>
 
@@ -150,6 +146,8 @@ export default function Home() {
         </section>
 
         <section id="experience" className="wrap">
+          <div className="with-video">
+          <div>
           <h2 data-reveal>Experience</h2>
           {jobs.map(j => (
             <div className="row" data-reveal key={j.company}>
@@ -169,6 +167,9 @@ export default function Home() {
           <div className="row" data-reveal>
             <p className="muted">2021 – 2024</p>
             <div><h3>B.Sc. Computer Science</h3><p className="company">Government Arts College, Dharmapuri</p></div>
+          </div>
+          </div>
+          <video className="side-video" src="/assets/gemini_generated_video_098ff28c.mp4" muted loop playsInline preload="none" aria-hidden="true" />
           </div>
         </section>
 
