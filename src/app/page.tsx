@@ -146,6 +146,8 @@ export default function Home() {
         </section>
 
         <section id="experience" className="wrap">
+          <div className="with-video">
+          <div>
           <h2 data-reveal>Experience</h2>
           {jobs.map(j => (
             <div className="row" data-reveal key={j.company}>
@@ -165,6 +167,9 @@ export default function Home() {
           <div className="row" data-reveal>
             <p className="muted">2021 – 2024</p>
             <div><h3>B.Sc. Computer Science</h3><p className="company">Government Arts College, Dharmapuri</p></div>
+          </div>
+          </div>
+          <video className="side-video" src="/assets/gemini_generated_video_098ff28c.mp4" muted loop playsInline preload="none" aria-hidden="true" />
           </div>
         </section>
 
@@ -188,7 +193,8 @@ export default function Home() {
         </section>
 
         <section id="contact" className="contact">
-          <div className="wrap">
+          <div className="wrap with-video">
+            <div>
             <h2 data-reveal>Let&apos;s work together</h2>
             <p>Based in Dharmapuri, Tamil Nadu. Open to opportunities across India and remote.</p>
             <div className="actions">
@@ -198,6 +204,8 @@ export default function Home() {
               <a className="btn" href="https://github.com/bharanidharan70" {...external}>GitHub</a>
             </div>
             <p className="copy">© 2026 Bharanidharan M</p>
+            </div>
+            <video className="side-video" src="/assets/gemini_generated_video_b7aa3dc3.mp4" muted loop playsInline preload="none" aria-hidden="true" />
           </div>
         </section>
       </main>
