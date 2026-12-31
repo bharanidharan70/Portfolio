@@ -21,6 +21,24 @@ export default function Effects() {
   const ring = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(false)
 
+  // sound is on by default: start with it if the browser allows, otherwise on the first click, tap or key press
+  useEffect(() => {
+    const hero = document.querySelector<HTMLVideoElement>('video.hero-video')
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const events = ['pointerup', 'keydown']
+    const stop = () => events.forEach(name => window.removeEventListener(name, start))
+    const start = (e: Event) => {
+      stop()
+      if ((e.target as Element).closest?.('.sound-toggle')) return
+      applySound(true)
+      setSound(true)
+    }
+    events.forEach(name => window.addEventListener(name, start))
+    hero.muted = false
+    hero.play().then(() => { stop(); setSound(true) }).catch(() => { hero.muted = true; hero.play().catch(() => {}) })
+    return stop
+  }, [])
+
   useEffect(() => {
     if (!sound) return
     const update = () => applySound(true)
