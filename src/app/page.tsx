@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Effects from '@/components/Effects'
 import Gallery from '@/components/Gallery'
 import Menu from '@/components/Menu'
@@ -92,6 +91,7 @@ export default function Home() {
 
       <main id="home">
         <section className="hero wrap">
+          <video className="hero-video" src="/assets/gemini_generated_video_20e7c3a4.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           <div className="intro">
             <p className="status">Currently at Ladybird Web Solution</p>
             <h1 aria-label="UI/UX Designer & WordPress Developer">
@@ -104,12 +104,6 @@ export default function Home() {
               <a className="btn primary" href="#work">View case studies</a>
               <a className="btn" href="/assets/Bharanidharan_Resume.pdf" download="Bharanidharan_M_Resume.pdf">Download CV</a>
             </div>
-          </div>
-          <div className="photo">
-            <Image className="portrait" src="/assets/profile.jpg" alt="Bharanidharan M" width={360} height={420} sizes="(max-width: 900px) 220px, 360px" priority />
-            <span className="chip one" aria-hidden="true">Figma</span>
-            <span className="chip two" aria-hidden="true">WordPress</span>
-            <span className="chip three" aria-hidden="true">Prototyping</span>
           </div>
         </section>
 
