@@ -16,6 +16,14 @@ export default function Effects() {
     document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el))
     root.classList.add('fx')
 
+    // side videos load and play only when they are near the screen
+    const videos = new IntersectionObserver(entries => entries.forEach(e => {
+      const video = e.target as HTMLVideoElement
+      if (e.isIntersecting) video.play().catch(() => {})
+      else video.pause()
+    }), { rootMargin: '150px' })
+    document.querySelectorAll('video.side-video').forEach(el => videos.observe(el))
+
     // cursor glow: the dot follows instantly, the ring catches up quickly
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     let x = -100, y = -100, rx = -100, ry = -100, frame = 0
@@ -44,6 +52,7 @@ export default function Effects() {
 
     return () => {
       observer.disconnect()
+      videos.disconnect()
       window.removeEventListener('pointermove', move)
       cancelAnimationFrame(frame)
       root.classList.remove('fx', 'pointer')
