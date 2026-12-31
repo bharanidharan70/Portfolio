@@ -186,15 +186,19 @@ export default function Home() {
         </section>
 
         <section id="about" className="wrap">
+          <div className="with-video">
+          <div>
           <h2 data-reveal>How I work</h2>
           <ol className="grid four steps">
             {process.map(([name, text]) => <li className="card" data-reveal key={name}><h3>{name}</h3><p>{text}</p></li>)}
           </ol>
+          </div>
+          <video className="side-video" src="/assets/gemini_generated_video_b7aa3dc3.mp4" muted loop playsInline preload="none" aria-hidden="true" />
+          </div>
         </section>
 
         <section id="contact" className="contact">
-          <div className="wrap with-video">
-            <div>
+          <div className="wrap">
             <h2 data-reveal>Let&apos;s work together</h2>
             <p>Based in Dharmapuri, Tamil Nadu. Open to opportunities across India and remote.</p>
             <div className="actions">
@@ -204,8 +208,6 @@ export default function Home() {
               <a className="btn" href="https://github.com/bharanidharan70" {...external}>GitHub</a>
             </div>
             <p className="copy">© 2026 Bharanidharan M</p>
-            </div>
-            <video className="side-video" src="/assets/gemini_generated_video_b7aa3dc3.mp4" muted loop playsInline preload="none" aria-hidden="true" />
           </div>
         </section>
       </main>
