@@ -1,9 +1,38 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+// with sound on, only the video that is mostly on screen is heard
+function applySound(on: boolean) {
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.hero-video, video.side-video'))
+  let best: HTMLVideoElement | undefined
+  let most = 0.3
+  videos.forEach(v => {
+    const box = v.getBoundingClientRect()
+    const seen = (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0)) / (box.height || 1)
+    if (on && !document.hidden && seen > most) { best = v; most = seen }
+  })
+  videos.forEach(v => { v.muted = v !== best })
+  const video = best
+  if (video && video.paused) video.play().catch(() => { video.muted = true; video.play().catch(() => {}) })
+}
 
 export default function Effects() {
   const dot = useRef<HTMLDivElement>(null)
   const ring = useRef<HTMLDivElement>(null)
+  const [sound, setSound] = useState(false)
+
+  useEffect(() => {
+    if (!sound) return
+    const update = () => applySound(true)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [sound])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -64,6 +93,9 @@ export default function Effects() {
       <div ref={dot} className="cursor-dot" aria-hidden="true" />
       <div ref={ring} className="cursor-ring" aria-hidden="true" />
       <div className="progress" aria-hidden="true" />
+      <button type="button" className="sound-toggle" aria-label={sound ? 'Turn sound off' : 'Turn sound on'} aria-pressed={sound} onClick={() => { applySound(!sound); setSound(!sound) }}>
+        {sound ? '🔊' : '🔇'}<span> {sound ? 'Sound off' : 'Sound on'}</span>
+      </button>
     </>
   )
 }
