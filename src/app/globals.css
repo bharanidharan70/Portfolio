@@ -204,11 +204,18 @@ h2::after { content: ''; display: block; height: 4px; width: 64px; margin-top: .
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 
+/* ---------- sound button ---------- */
+.sound-toggle { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; padding: .65rem 1.1rem; border-radius: 99px; border: 1px solid #ffffff55; background: var(--ink); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; box-shadow: 0 6px 20px #0004; cursor: pointer; }
+@media (max-width: 700px) {
+  .sound-toggle { top: 12px; bottom: auto; right: 6.5rem; width: 40px; height: 40px; padding: 0; box-shadow: none; }
+  .sound-toggle span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sound-toggle { display: none; } }
+
 /* ---------- side videos ---------- */
 .with-video { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3rem; align-items: start; }
 .side-video { position: sticky; top: 96px; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 24px; border: 1px solid var(--line); background: var(--card); }
-.contact .with-video { align-items: center; }
-.contact .side-video { position: static; border-color: #ffffff33; background: #ffffff0d; }
+@media (min-width: 901px) { .with-video .four { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) {
   .with-video { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .side-video { position: static; justify-self: center; width: min(280px, 100%); }
